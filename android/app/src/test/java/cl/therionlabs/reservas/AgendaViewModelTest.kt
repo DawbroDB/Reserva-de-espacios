@@ -2,6 +2,7 @@ package cl.therionlabs.reservas
 
 import cl.therionlabs.reservas.data.aEntidad
 import cl.therionlabs.reservas.data.aModelo
+import cl.therionlabs.reservas.repository.FeriadoRepository
 import cl.therionlabs.reservas.repository.ReservaRepository
 import cl.therionlabs.reservas.repository.SalaRepository
 import cl.therionlabs.reservas.viewmodel.AgendaViewModel
@@ -44,6 +45,7 @@ class AgendaViewModelTest {
         val vm = AgendaViewModel(
             SalaRepository(api, salaDao),
             ReservaRepository(api, reservaDao, FakeRecordatorios()),
+            FeriadoRepository(FakeFeriadosApi()),
             { hoy }
         )
         backgroundScope.launch { vm.filas.collect {} }

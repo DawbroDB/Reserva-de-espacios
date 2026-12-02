@@ -12,6 +12,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -65,6 +67,7 @@ fun AgendaScreen(
     val contexto = LocalContext.current
     val vm: AgendaViewModel = viewModel(factory = AgendaViewModel.fabrica(contexto))
     val fecha by vm.fecha.collectAsStateWithLifecycle()
+    val feriadoDelDia by vm.feriadoDelDia.collectAsStateWithLifecycle()
     val filas by vm.filas.collectAsStateWithLifecycle()
     val sincronizando by vm.sincronizando.collectAsStateWithLifecycle()
     val aviso by vm.aviso.collectAsStateWithLifecycle()
@@ -108,6 +111,20 @@ fun AgendaScreen(
                     }
                 }
                 if (fecha != ahora.toLocalDate()) TextButton(onClick = vm::irAHoy) { Text("Volver a hoy") }
+                feriadoDelDia?.let { feriado ->
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                    ) {
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "🎉 Feriado de Chile: ${feriado.nombre} (${feriado.tipo})",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                        }
+                    }
+                }
                 aviso?.let { Aviso(it) }
                 LeyendaAgenda()
 

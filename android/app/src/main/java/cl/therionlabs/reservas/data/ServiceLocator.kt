@@ -3,8 +3,10 @@ package cl.therionlabs.reservas.data
 import android.content.Context
 import cl.therionlabs.reservas.data.local.AppDatabase
 import cl.therionlabs.reservas.data.remote.ApiClient
+import cl.therionlabs.reservas.data.remote.FeriadosApiClient
 import cl.therionlabs.reservas.notificaciones.RecordatoriosWorkManager
 import cl.therionlabs.reservas.repository.AuthRepository
+import cl.therionlabs.reservas.repository.FeriadoRepository
 import cl.therionlabs.reservas.repository.ReservaRepository
 import cl.therionlabs.reservas.repository.SalaRepository
 
@@ -22,6 +24,7 @@ object ServiceLocator {
         val auth = AuthRepository(ApiClient.api, PreferenciasSesion(contexto))
         val salas = SalaRepository(ApiClient.api, db.salaDao())
         val reservas = ReservaRepository(ApiClient.api, db.reservaDao(), RecordatoriosWorkManager(contexto))
+        val feriados = FeriadoRepository(FeriadosApiClient.api)
     }
 
     fun obtener(contexto: Context): Contenedor =

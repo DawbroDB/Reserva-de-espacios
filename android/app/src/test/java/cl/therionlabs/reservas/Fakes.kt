@@ -4,8 +4,10 @@ import cl.therionlabs.reservas.data.local.ReservaDao
 import cl.therionlabs.reservas.data.local.ReservaEntity
 import cl.therionlabs.reservas.data.local.SalaDao
 import cl.therionlabs.reservas.data.local.SalaEntity
+import cl.therionlabs.reservas.data.remote.FeriadosApi
 import cl.therionlabs.reservas.data.remote.ReservasApi
 import cl.therionlabs.reservas.data.remote.dto.ConflictoDto
+import cl.therionlabs.reservas.data.remote.dto.FeriadoDto
 import cl.therionlabs.reservas.data.remote.dto.LoginRequestDto
 import cl.therionlabs.reservas.data.remote.dto.OcupacionDto
 import cl.therionlabs.reservas.data.remote.dto.ReservaDto
@@ -146,4 +148,9 @@ internal class FakeRecordatorios : ProgramadorRecordatorios {
     val cancelados = mutableListOf<Long>()
     override fun programar(reserva: Reserva) { programados += reserva.id }
     override fun cancelar(reservaId: Long) { cancelados += reservaId }
+}
+
+internal class FakeFeriadosApi : FeriadosApi {
+    val feriados = mutableListOf<FeriadoDto>()
+    override suspend fun obtenerFeriadosPorAno(ano: Int): List<FeriadoDto> = feriados
 }
