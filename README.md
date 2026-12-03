@@ -185,4 +185,5 @@ ui/screens  ──observa StateFlow──▶  viewmodel/  ──▶  repository/
 - `ResultadoApi` (Cargando / Exito / Error) traduce errores HTTP, la falta de red y los 409 a mensajes legibles.
 
 
-& (Get-ChildItem "$env:LOCALAPPDATA\Android\Sdk\build-tools\*\apksigner.bat" | Select-Object -Last 1) verify --print-certs "$env:USERPROFILE\Downloads\app-release.apk"
+$sdk = ((Get-Content local.properties | Select-String '^sdk\.dir=').Line -replace '^sdk\.dir=','') -replace '\\:',':' -replace '\\\\','\'; & (Get-ChildItem "$sdk\build-tools\*\apksigner.bat" | Sort-Object Name | Select-Object -Last 1).FullName verify --print-certs "$env:USERPROFILE\Downloads\app-release.apk"
+
