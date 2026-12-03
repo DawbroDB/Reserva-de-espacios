@@ -183,3 +183,6 @@ ui/screens  ──observa StateFlow──▶  viewmodel/  ──▶  repository/
 - Offline-first: las pantallas observan Room; `sincronizar*()` lo actualiza desde la API.
 - Crear y modificar reservas siempre pasa por el servidor, que es la fuente de verdad anti-topes.
 - `ResultadoApi` (Cargando / Exito / Error) traduce errores HTTP, la falta de red y los 409 a mensajes legibles.
+
+
+& (Get-ChildItem "$env:LOCALAPPDATA\Android\Sdk\build-tools\*\apksigner.bat" | Select-Object -Last 1) verify --print-certs "$env:USERPROFILE\Downloads\app-release.apk"
